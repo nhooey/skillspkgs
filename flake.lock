@@ -469,11 +469,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795791898,
-        "narHash": "sha256-FIpP1sdj6e8RlsZok9t8dNbu9aQ245JXkK8H/pNyj+U=",
+        "lastModified": 1795798508,
+        "narHash": "sha256-Hv5z7ooGo6FF+sZC4k9yaszxOW8sY9/1Nbvb1M+R4a4=",
         "owner": "nhooey",
         "repo": "git-skills",
-        "rev": "15485a1852e30710f344b12c0e8a0a1880dbb667",
+        "rev": "0af88cc910ad1877732f5a4db41db45cc5ba48e8",
         "type": "github"
       },
       "original": {
@@ -740,6 +740,7 @@
         "opinionated-claude-skills-src": "opinionated-claude-skills-src",
         "python-skills": "python-skills",
         "shell-skills": "shell-skills",
+        "skill-authoring-skills": "skill-authoring-skills_2",
         "software-design-skills": "software-design-skills",
         "superpowers-src": "superpowers-src",
         "systems": [
@@ -751,6 +752,7 @@
           "agent-skill-flake",
           "treefmt-nix"
         ],
+        "typescript-skills": "typescript-skills",
         "writing-skills": "writing-skills",
         "xtdb-skills": "xtdb-skills",
         "younes-io-agent-skills-src": "younes-io-agent-skills-src"
@@ -817,6 +819,38 @@
       }
     },
     "skill-authoring-skills_2": {
+      "inputs": {
+        "agent-skill-flake": [
+          "agent-skill-flake"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795098405,
+        "narHash": "sha256-6SRgCt9gL/O4KQ09Uz0tS6n5CE1ItTS+1QmmPJR8Ml0=",
+        "owner": "nhooey",
+        "repo": "skill-authoring-skills",
+        "rev": "12d31ec014b58d9f530dcf60c1470d4b1e3c7029",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "skill-authoring-skills",
+        "type": "github"
+      }
+    },
+    "skill-authoring-skills_3": {
       "inputs": {
         "agent-skill-flake": [
           "agent-skill-flake"
@@ -1024,6 +1058,38 @@
         "type": "github"
       }
     },
+    "typescript-skills": {
+      "inputs": {
+        "agent-skill-flake": [
+          "agent-skill-flake"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795795487,
+        "narHash": "sha256-zwCZ/l2iv16X04StjJBUGo3xpq3JduVmyKU9EiFYfe4=",
+        "owner": "nhooey",
+        "repo": "typescript-skills",
+        "rev": "c90c4bf6c97e8fa7af4581b1e219b210e326b38a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "typescript-skills",
+        "type": "github"
+      }
+    },
     "writing-skills": {
       "inputs": {
         "agent-skill-flake": [
@@ -1067,7 +1133,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "skill-authoring-skills": "skill-authoring-skills_2",
+        "skill-authoring-skills": "skill-authoring-skills_3",
         "systems": [
           "systems"
         ],

@@ -1,9 +1,14 @@
 coding-agent-headless-in-checkout
 coding-agent-plans-as-graph
 coding-agent-questions-as-first-class-prompts
+coding-agent-readable-tool-calls
 coding-agent-route-feedback-to-skills-over-memory
 coding-agent-scratchpad-scripts
 coding-agent-session-build-limits
+coding-agent-subagent-delegation
+coding-agent-use-existing-libraries-and-tools
+design-hygiene-names-from-precedent
+design-hygiene-refactoring-and-prefactoring
 git-hygiene-avoid-sweeping-operations
 git-hygiene-branch-naming
 git-hygiene-commit-message-format
@@ -16,9 +21,12 @@ git-workflow-curate-unpushed
 git-workflow-inspect-before-commit
 git-workflow-push-mode
 git-workflow-tidy-branches
+git-workflow-tidy-worktrees
 github-hygiene-gh-cli-gotchas
+github-hygiene-public-text-names-nothing-private
 github-hygiene-pull-request-mirrors-commit
 github-hygiene-refer-to-issues-and-pull-requests
+github-hygiene-single-commit-pull-requests
 github-workflow-browser-draft-preview
 github-workflow-pull-request-changeset-prompt
 github-workflow-pull-request-stacked
@@ -37,6 +45,7 @@ shell-hygiene-secrets-through-secretspec
 shell-hygiene-symbolic-permission-modes
 shell-hygiene-target-processes-by-pid
 writing-hygiene-headings-as-outline
+writing-hygiene-line-breaks-for-reading
 writing-hygiene-prose-to-lists
 writing-hygiene-refer-by-canonical-label
 writing-hygiene-tables-for-comparison

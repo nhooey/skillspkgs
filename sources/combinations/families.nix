@@ -9,12 +9,13 @@
 #
 #   skill-collections                 base + skill authoring
 #   skill-packaging                   skill-collections + input bumping
-#   nix-tooling                       base + input bumping + shipped defaults
-#                                     + changelogs
-#   claude-code-tools                 base + shipped defaults + changelogs
-#                                     + strict TypeScript
+#   nix-tooling                       base + input bumping + language packaging
+#                                     + shipped defaults + changelogs
+#   claude-code-tools                 base + agent plugins
+#                                     + shipped defaults + parsers + changelogs
+#                                     + strict and functional TypeScript
 #   applications                      base + shipped defaults + changelogs
-#   browser-extensions-and-game-mods  base
+#   browser-extensions-and-game-mods  base + shipped defaults
 #   configuration                     base + GitHub policy + input bumping
 #   content                           base
 #
@@ -58,9 +59,12 @@ let
       "coding-agent-headless-in-checkout"
       "coding-agent-plans-as-graph"
       "coding-agent-questions-as-first-class-prompts"
+      "coding-agent-readable-tool-calls"
       "coding-agent-route-feedback-to-skills-over-memory"
       "coding-agent-scratchpad-scripts"
       "coding-agent-session-build-limits"
+      "coding-agent-subagent-delegation"
+      "coding-agent-use-existing-libraries-and-tools"
     ])
     (pick "document-skills" [
       "markdown-hygiene-escape-reserved-characters"
@@ -80,9 +84,12 @@ let
       "git-workflow-inspect-before-commit"
       "git-workflow-push-mode"
       "git-workflow-tidy-branches"
+      "git-workflow-tidy-worktrees"
       "github-hygiene-gh-cli-gotchas"
+      "github-hygiene-public-text-names-nothing-private"
       "github-hygiene-pull-request-mirrors-commit"
       "github-hygiene-refer-to-issues-and-pull-requests"
+      "github-hygiene-single-commit-pull-requests"
       "github-workflow-browser-draft-preview"
       "github-workflow-pull-request-changeset-prompt"
       "github-workflow-pull-request-stacked"
@@ -102,8 +109,13 @@ let
       "shell-hygiene-symbolic-permission-modes"
       "shell-hygiene-target-processes-by-pid"
     ])
+    (pick "software-design-skills" [
+      "design-hygiene-names-from-precedent"
+      "design-hygiene-refactoring-and-prefactoring"
+    ])
     (pick "writing-skills" [
       "writing-hygiene-headings-as-outline"
+      "writing-hygiene-line-breaks-for-reading"
       "writing-hygiene-prose-to-lists"
       "writing-hygiene-refer-by-canonical-label"
       "writing-hygiene-tables-for-comparison"
@@ -130,6 +142,9 @@ let
     (pick "python-skills" [
       "python-hygiene-functional-style"
     ])
+    (pick "skill-authoring-skills" [
+      "skill-authoring-write-for-a-capable-model"
+    ])
     { source = vendoredSources.humanizer; }
     {
       source = vendoredSources."skill-creator";
@@ -151,14 +166,26 @@ let
     nix-tooling = mk "nix-tooling" [
       { source = base; }
       inputBumping
+      (pick "nix-skills" [
+        "nix-language-packaging"
+      ])
       shippedDefaults
       changelogs
     ];
     claude-code-tools = mk "claude-code-tools" [
       { source = base; }
+      (pick "coding-agent-skills" [
+        "coding-agent-plugin-authoring"
+      ])
       shippedDefaults
+      (pick "software-design-skills" [
+        "design-hygiene-parsers-over-regular-expressions"
+      ])
       changelogs
       { source = vendoredSources."typescript-strict"; }
+      (pick "typescript-skills" [
+        "typescript-hygiene-functional-style"
+      ])
     ];
     applications = mk "applications" [
       { source = base; }
@@ -167,6 +194,7 @@ let
     ];
     browser-extensions-and-game-mods = mk "browser-extensions-and-game-mods" [
       { source = base; }
+      shippedDefaults
     ];
     configuration = mk "configuration" [
       { source = base; }
@@ -175,6 +203,7 @@ let
         "github-policy-auto-delete-merged-branches"
         "github-policy-codeowners"
         "github-policy-merge-commits-only"
+        "github-policy-no-hosted-ci"
         "github-policy-protect-default-branch"
       ])
     ];

@@ -146,8 +146,24 @@
       inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.agent-skill-flake.follows = "agent-skill-flake";
     };
+    skill-authoring-skills = {
+      url = "github:nhooey/skill-authoring-skills";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.agent-skill-flake.follows = "agent-skill-flake";
+    };
     software-design-skills = {
       url = "github:nhooey/software-design-skills";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.agent-skill-flake.follows = "agent-skill-flake";
+    };
+    typescript-skills = {
+      url = "github:nhooey/typescript-skills";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.systems.follows = "systems";
       inputs.flake-parts.follows = "flake-parts";
@@ -315,7 +331,9 @@
             nix-skills
             python-skills
             shell-skills
+            skill-authoring-skills
             software-design-skills
+            typescript-skills
             writing-skills
             ;
         };
