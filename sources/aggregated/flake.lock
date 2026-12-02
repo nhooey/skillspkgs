@@ -3,11 +3,11 @@
     "agent-plugins-nixpkgs": {
       "flake": false,
       "locked": {
-        "lastModified": 1795795216,
-        "narHash": "sha256-mWGTQonc8n+/MjEPiyLH5RR4ShFUva2tmomNoDhalE4=",
+        "lastModified": 1793459592,
+        "narHash": "sha256-CWlFFbXDtWi0y+BaSLhjVUlVuJFUJ4grBPOjkjlTV8k=",
         "owner": "nhooey",
         "repo": "agent-plugins-nixpkgs",
-        "rev": "ab7c9956468fac41653ab9e8dafa692b3329cf74",
+        "rev": "fbee5045ee86cd644b1a2bccf6f301485e9f737d",
         "type": "github"
       },
       "original": {
@@ -130,11 +130,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1795788167,
-        "narHash": "sha256-Yqm818vnJBtO1sLqoiXBa7quQl7d8UisjHtpHNP4/Ro=",
+        "lastModified": 1796200878,
+        "narHash": "sha256-AIiesdGAeLu/ldREh5C6nSFQNcl6SGyEbxfJppaM0Kk=",
         "owner": "nhooey",
         "repo": "coding-agent-skills",
-        "rev": "dab2c22791003cc93a8d40474616e19ddf149207",
+        "rev": "9eab7f1e330ff80b429cdd734aaabf09039f090f",
         "type": "github"
       },
       "original": {
@@ -678,11 +678,11 @@
         "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
-        "lastModified": 1795798508,
-        "narHash": "sha256-Hv5z7ooGo6FF+sZC4k9yaszxOW8sY9/1Nbvb1M+R4a4=",
+        "lastModified": 1796224051,
+        "narHash": "sha256-SoAxKccHAQMe2u1yjS1lUhlBw9z3Hhr6HDqxLBnssgo=",
         "owner": "nhooey",
         "repo": "git-skills",
-        "rev": "0af88cc910ad1877732f5a4db41db45cc5ba48e8",
+        "rev": "ecbea53c7be30d32c5a4d68381f490eea49280c1",
         "type": "github"
       },
       "original": {
@@ -780,11 +780,11 @@
         "treefmt-nix": "treefmt-nix_9"
       },
       "locked": {
-        "lastModified": 1795098326,
-        "narHash": "sha256-Lagc/kOcdt9j5AfqSYXIOPhvZEidfkAbvUnoJLDBuks=",
+        "lastModified": 1796064222,
+        "narHash": "sha256-FwSR7gMUFve+12FCAifDcnndEkvzPs1PKVJPJz5VHsg=",
         "owner": "nhooey",
         "repo": "nix-skills",
-        "rev": "f4501464b01735380cbfeee8dd920c56be4bd864",
+        "rev": "c282bf1ecc219c861479f9237f5f65552d276708",
         "type": "github"
       },
       "original": {
@@ -1003,11 +1003,11 @@
         "treefmt-nix": "treefmt-nix_15"
       },
       "locked": {
-        "lastModified": 1795794145,
-        "narHash": "sha256-9aepSNCg9StVMM30DYgV0Q6Kvqs3YkUvm573J49W9GM=",
+        "lastModified": 1796221655,
+        "narHash": "sha256-oBTK0YcigifijkUQ/Cl39Cv0z3HO+jxZWVtkj8YeDdk=",
         "owner": "nhooey",
         "repo": "software-design-skills",
-        "rev": "ba73ded846ee979986a9e25f6f2362b25226c4d7",
+        "rev": "c62d31709e1cf80807309cb0130d3741494c9e7f",
         "type": "github"
       },
       "original": {
@@ -1642,11 +1642,11 @@
         "treefmt-nix": "treefmt-nix_17"
       },
       "locked": {
-        "lastModified": 1795794448,
-        "narHash": "sha256-96U1UGkoSLYSIVvj+JgE5fEX6uLY2HAbH9tnCqyIEKs=",
+        "lastModified": 1796224038,
+        "narHash": "sha256-bQBjfhBLAzY/eGf0U8mEb+CQv0iuPp7sX9Jmy08Xmn8=",
         "owner": "nhooey",
         "repo": "writing-skills",
-        "rev": "8a453dce900461a1517eaba2404ddb9dae8e26f6",
+        "rev": "8cef3793bc5a7ec2dbc360a939446657aad597e8",
         "type": "github"
       },
       "original": {
