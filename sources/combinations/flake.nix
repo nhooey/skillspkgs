@@ -20,91 +20,91 @@
       url = "github:nhooey/coding-agent-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     document-skills = {
       url = "github:nhooey/document-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     git-skills = {
       url = "github:nhooey/git-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     nix-skills = {
       url = "github:nhooey/nix-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     python-skills = {
       url = "github:nhooey/python-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     shell-skills = {
       url = "github:nhooey/shell-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     skill-authoring-skills = {
       url = "github:nhooey/skill-authoring-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     software-design-skills = {
       url = "github:nhooey/software-design-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     typescript-skills = {
       url = "github:nhooey/typescript-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     writing-skills = {
       url = "github:nhooey/writing-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     humanizer = {
       url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     skill-creator = {
       url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/skill-creator";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     superpowers = {
       url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/superpowers";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     # Single-skill vendored sources, built here through their pkgs/<name>
