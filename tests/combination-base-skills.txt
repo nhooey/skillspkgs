@@ -1,5 +1,5 @@
+code-hygiene-line-breaks-for-reading
 coding-agent-headless-in-checkout
-coding-agent-plans-as-graph
 coding-agent-questions-as-first-class-prompts
 coding-agent-readable-tool-calls
 coding-agent-route-feedback-to-skills-over-memory
@@ -33,8 +33,7 @@ github-workflow-pull-request-stacked
 github-workflow-pull-request-status-line
 github-workflow-pull-request-watcher
 github-workflow-repo-activity
-markdown-hygiene-escape-reserved-characters
-markdown-hygiene-lists-headings-tables
+markdown-hygiene-syntax
 markdown-hygiene-terminal-rendering
 nix-flakes
 shell-hygiene-commands-as-cli-tools
@@ -44,8 +43,10 @@ shell-hygiene-no-machine-wide-changes
 shell-hygiene-secrets-through-secretspec
 shell-hygiene-symbolic-permission-modes
 shell-hygiene-target-processes-by-pid
-writing-hygiene-headings-as-outline
-writing-hygiene-line-breaks-for-reading
-writing-hygiene-prose-to-lists
+software-design-declarative-plan-graph
+writing-hygiene-concrete-context
+writing-hygiene-declarative-statements
+writing-hygiene-hierarchy-and-grouping
+writing-hygiene-information-shape
+writing-hygiene-progressive-disclosure
 writing-hygiene-refer-by-canonical-label
-writing-hygiene-tables-for-comparison
