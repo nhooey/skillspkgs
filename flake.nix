@@ -54,7 +54,7 @@
     treefmt-nix.follows = "agent-skills-nix/treefmt-nix";
 
     # ---- CATEGORY 2: first-party repos that ship their own flake (aggregated) ----
-    # `agent-skill-flake.follows` keeps these on the same agent-skills-nix rev as
+    # `agent-skills-nix.follows` keeps these on the same agent-skills-nix rev as
     # agent-skills-nixpkgs itself. Without it, consumers (e.g. nur-packages) see multiple
     # agent-skills-nix nodes in their lock, and the home-manager activation module
     # (loaded from one rev) and the skill derivations (built under another) can
@@ -73,7 +73,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     data-skills = {
@@ -83,7 +83,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     document-skills = {
@@ -93,7 +93,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     git-skills = {
@@ -103,7 +103,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     macos-skills = {
@@ -113,7 +113,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     nix-gstack = {
@@ -123,7 +123,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     nix-microsoft-skills = {
@@ -133,7 +133,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     nix-skills = {
@@ -143,7 +143,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     python-skills = {
@@ -153,7 +153,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     rust-skills = {
@@ -163,7 +163,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     shell-skills = {
@@ -173,7 +173,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     skill-authoring-skills = {
@@ -183,7 +183,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     software-design-skills = {
@@ -193,7 +193,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     typescript-skills = {
@@ -203,7 +203,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     writing-skills = {
@@ -213,7 +213,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
     xtdb-skills = {
@@ -223,14 +223,14 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
         # xtdb-skills' citation checks come from skill-authoring-skills; its
         # infrastructure follows this flake's too, so the lock keeps one copy.
         skill-authoring-skills.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
           treefmt-nix.follows = "treefmt-nix";
-          agent-skill-flake.follows = "agent-skills-nix";
+          agent-skills-nix.follows = "agent-skills-nix";
         };
       };
     };
