@@ -125,8 +125,8 @@ Curated unions of skills already provided by categories 1 and 2, built via `agen
 
 | Combination                        | Adds to `base`                                                                                           |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `base`                             | Git, GitHub, shell, writing and Markdown hygiene, `nix-flakes`, `design-hygiene-names-from-precedent`, `design-hygiene-refactoring-and-prefactoring`, and the coding-agent skills every run uses |
-| `skill-collections`                | Skill authoring: humanizer, skill-creator, superpowers, `coding-agent-skill-references`, `skill-authoring-write-for-a-capable-model`, Python style for bundled scripts |
+| `base`                             | Git, GitHub, `nix-flakes`, `code-hygiene-line-breaks-for-reading`, `design-hygiene-names-from-precedent`, `design-hygiene-refactoring-and-prefactoring`, `software-design-declarative-plan-graph`, and the project-level coding-agent skills |
+| `skill-collections`                | Skill authoring: humanizer, skill-creator, superpowers, `skill-authoring-write-for-a-capable-model`, Python style for bundled scripts |
 | `skill-packaging`                  | `skill-collections`, plus `nix-flake-recursive-bump-input-versions`                                      |
 | `nix-tooling`                      | `nix-flake-recursive-bump-input-versions`, `nix-language-packaging`, `config-hygiene-shipped-defaults`, `update-changelog` |
 | `claude-code-tools`                | `coding-agent-plugin-authoring`, `config-hygiene-shipped-defaults`, `design-hygiene-parsers-over-regular-expressions`, `update-changelog`, `typescript-strict`, `typescript-hygiene-functional-style` |

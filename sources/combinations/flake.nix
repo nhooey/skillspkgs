@@ -23,13 +23,6 @@
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
-    document-skills = {
-      url = "github:nhooey/document-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
-    };
     git-skills = {
       url = "github:nhooey/git-skills";
       inputs = {
@@ -51,13 +44,6 @@
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
-    shell-skills = {
-      url = "github:nhooey/shell-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
-    };
     skill-authoring-skills = {
       url = "github:nhooey/skill-authoring-skills";
       inputs = {
@@ -74,13 +60,6 @@
     };
     typescript-skills = {
       url = "github:nhooey/typescript-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
-    };
-    writing-skills = {
-      url = "github:nhooey/writing-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         agent-skills-nix.follows = "agent-skills-nix";
@@ -145,15 +124,12 @@
         skillSources = {
           inherit (inputs)
             coding-agent-skills
-            document-skills
             git-skills
             nix-skills
             python-skills
-            shell-skills
             skill-authoring-skills
             software-design-skills
             typescript-skills
-            writing-skills
             ;
         };
         vendoredSources = {

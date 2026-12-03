@@ -65,10 +65,6 @@ let
       "coding-agent-subagent-delegation"
       "coding-agent-use-existing-libraries-and-tools"
     ])
-    (pick "document-skills" [
-      "markdown-hygiene-syntax"
-      "markdown-hygiene-terminal-rendering"
-    ])
     (pick "git-skills" [
       "git-hygiene-avoid-sweeping-operations"
       "git-hygiene-branch-naming"
@@ -98,28 +94,11 @@ let
     (pick "nix-skills" [
       "nix-flakes"
     ])
-    (pick "shell-skills" [
-      "shell-hygiene-commands-as-cli-tools"
-      "shell-hygiene-delete-named-paths"
-      "shell-hygiene-long-options"
-      "shell-hygiene-no-machine-wide-changes"
-      "shell-hygiene-secrets-through-secretspec"
-      "shell-hygiene-symbolic-permission-modes"
-      "shell-hygiene-target-processes-by-pid"
-    ])
     (pick "software-design-skills" [
       "code-hygiene-line-breaks-for-reading"
       "design-hygiene-names-from-precedent"
       "design-hygiene-refactoring-and-prefactoring"
       "software-design-declarative-plan-graph"
-    ])
-    (pick "writing-skills" [
-      "writing-hygiene-concrete-context"
-      "writing-hygiene-declarative-statements"
-      "writing-hygiene-hierarchy-and-grouping"
-      "writing-hygiene-information-shape"
-      "writing-hygiene-progressive-disclosure"
-      "writing-hygiene-refer-by-canonical-label"
     ])
   ];
 
@@ -137,9 +116,6 @@ let
 
   skillCollections = mk "skill-collections" [
     { source = base; }
-    (pick "coding-agent-skills" [
-      "coding-agent-skill-references"
-    ])
     (pick "python-skills" [
       "python-hygiene-functional-style"
     ])
