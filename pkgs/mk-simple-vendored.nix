@@ -3,7 +3,7 @@
 # skill-creator both reduce to this; superpowers stays bespoke in its own
 # default.nix (it builds many skills plus pack envs).
 #
-# `owner` is the upstream GitHub owner; agent-skill-flake's default `namespaceFn`
+# `owner` is the upstream GitHub owner; agent-skills-nix's default `namespaceFn`
 # keys the package as `agent-skill-<owner>-<skillName>` while the installed
 # skill name stays the bare `skillName`.
 #
@@ -18,7 +18,7 @@
 # install the unpatched skill.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
   skillName,
   owner,
@@ -46,7 +46,7 @@ let
     optionalString
     ;
 
-  built = agent-skill-flake.lib.mkSkillFlake {
+  built = agent-skills-nix.lib.mkSkillFlake {
     inherit
       nixpkgs
       skillName

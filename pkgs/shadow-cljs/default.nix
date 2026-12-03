@@ -4,11 +4,11 @@
 # directory. The single-skill contract is shared via ../mk-simple-vendored.nix.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
 }:
 import ../mk-simple-vendored.nix {
-  inherit nixpkgs agent-skill-flake src;
+  inherit nixpkgs agent-skills-nix src;
   skillName = "shadow-cljs";
   owner = "stoating";
   srcSubpath = "skills/shadow-cljs";

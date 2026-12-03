@@ -1,5 +1,5 @@
 {
-  description = "skillspkgs vendored category — third-party Claude Code skills with no upstream Nix flake (caveman, clojure-skills, daymade, humanizer, malli, opinionated-software-engineering, pstack, rust-best-practices, shadow-cljs, skill-creator, superpowers, tla-check, trailofbits, typescript-strict, update-changelog).";
+  description = "agent-skills-nixpkgs vendored category — third-party Claude Code skills with no upstream Nix flake (caveman, clojure-skills, daymade, humanizer, malli, opinionated-software-engineering, pstack, rust-best-practices, shadow-cljs, skill-creator, superpowers, tla-check, trailofbits, typescript-strict, update-changelog).";
 
   # Standalone `?dir=pkgs` face for the whole vendored category. The root flake
   # never reads this — it plain-`import`s ./default.nix (see that file's header).
@@ -12,8 +12,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems.url = "github:nix-systems/default";
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agent-stuff-src = {
@@ -82,13 +82,13 @@
     {
       nixpkgs,
       systems,
-      agent-skill-flake,
+      agent-skills-nix,
       ...
     }@inputs:
     let
       forSystems = nixpkgs.lib.genAttrs (import systems);
       vendored = import ./default.nix {
-        inherit nixpkgs agent-skill-flake;
+        inherit nixpkgs agent-skills-nix;
         srcs = import ./srcs.nix inputs;
       };
     in

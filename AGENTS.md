@@ -1,6 +1,6 @@
-# skillspkgs
+# agent-skills-nixpkgs
 
-A Nix aggregator for agent skills. `pkgs/` wraps third-party skill repositories that ship no flake, `sources/aggregated/` merges the first-party skill repositories that do, and `sources/combinations/` defines curated unions of both, among them one combination per repository family in `families.nix`. The build and install logic lives in `nhooey/agent-skill-flake`. The dev shell's `skillspkgs` command (`scripts/skillspkgs`) bumps skill inputs here and downstream and keeps the `sources/aggregated/` lock in step; `skillspkgs --help` lists its commands.
+A Nix aggregator for agent skills. `pkgs/` wraps third-party skill repositories that ship no flake, `sources/aggregated/` merges the first-party skill repositories that do, and `sources/combinations/` defines curated unions of both, among them one combination per repository family in `families.nix`. The build and install logic lives in `nhooey/agent-skills-nix`. The dev shell's `skillspkgs` command (`scripts/skillspkgs`) bumps skill inputs here and downstream and keeps the `sources/aggregated/` lock in step; `skillspkgs --help` lists its commands.
 
 ## Build and test
 

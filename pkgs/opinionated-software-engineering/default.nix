@@ -25,13 +25,13 @@
 # skill name stays bare.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
 }:
 let
   inherit (nixpkgs.lib) filterAttrs hasPrefix mapAttrs;
 
-  base = agent-skill-flake.lib.mkAllSkillsFlake {
+  base = agent-skills-nix.lib.mkAllSkillsFlake {
     inherit nixpkgs;
     source = {
       owner = "pyroxin-opinionated-software-engineering";

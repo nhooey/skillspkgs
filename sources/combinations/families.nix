@@ -31,7 +31,7 @@
 # `vendoredSources` the category-1 sources by pkgs/ directory name.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   systems,
   skillSources,
   vendoredSources,
@@ -42,9 +42,9 @@ let
 
   mk =
     name: sources:
-    agent-skill-flake.lib.mkCombination {
+    agent-skills-nix.lib.mkCombination {
       inherit nixpkgs systems sources;
-      name = "skillspkgs-${name}";
+      name = "agent-skills-nixpkgs-${name}";
       envName = "agent-skills-${name}";
       packagePrefix = "agent-skill-";
     };

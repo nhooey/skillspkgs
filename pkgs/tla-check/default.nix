@@ -9,11 +9,11 @@
 # `?dir=pkgs/tla-check` face.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
 }:
 import ../mk-simple-vendored.nix {
-  inherit nixpkgs agent-skill-flake src;
+  inherit nixpkgs agent-skills-nix src;
   skillName = "tla-check";
   owner = "younes-io";
   srcSubpath = "plugins/tla-workbenches/skills/tla-check";

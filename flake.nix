@@ -1,5 +1,5 @@
 {
-  description = "skillspkgs — Claude Code skills aggregator across three categories: (1) vendored third-party skills with no upstream flake, (2) first-party nhooey repos that ship their own flake, and (3) curated cross-cutting skill combinations.";
+  description = "agent-skills-nixpkgs — Claude Code skills aggregator across three categories: (1) vendored third-party skills with no upstream flake, (2) first-party nhooey repos that ship their own flake, and (3) curated cross-cutting skill combinations.";
 
   # =====================================================================
   # Three categories of skill packages
@@ -21,7 +21,7 @@
   #    one, drop in a single input block: every input not listed in
   #    `infrastructureInputs` is treated as an aggregated downstream repo, so
   #
-  #        nix run github:nhooey/skillspkgs#<name>
+  #        nix run github:nhooey/agent-skills-nixpkgs#<name>
   #
   #    works for any package any of your repos exposes. Last-write-wins on
   #    name collisions; rename in the source repo to disambiguate.
@@ -34,171 +34,205 @@
   # `?dir=` sub-flake inputs): Garnix's evaluator rejects `path:` flake inputs when
   # this flake is consumed transitively (e.g. from nur-packages). The standalone
   # sub-flakes under `pkgs/flake.nix`, `pkgs/*/flake.nix`, and `sources/*/flake.nix`
-  # remain on disk for direct `github:nhooey/skillspkgs?dir=<path>` consumption.
+  # remain on disk for direct `github:nhooey/agent-skills-nixpkgs?dir=<path>` consumption.
   inputs = {
     # ---- infrastructure ----
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # `agent-skill-flake` is the builder library (mkSkillFlake / mkAllSkillsFlake /
+    # `agent-skills-nix` is the builder library (mkSkillFlake / mkAllSkillsFlake /
     # mkAggregateSkillsFlake / mkCombination / mkSkillsEnv) used to build
     # categories 1 and 3. It is also the single source of truth for the shared
     # builder infra: flake-parts / systems / devshell / treefmt-nix below alias
     # onto its copies rather than pinning their own, so each collapses to one
     # node in the lock instead of being pinned twice.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    flake-parts.follows = "agent-skill-flake/flake-parts";
-    systems.follows = "agent-skill-flake/systems";
-    devshell.follows = "agent-skill-flake/devshell";
-    treefmt-nix.follows = "agent-skill-flake/treefmt-nix";
+    flake-parts.follows = "agent-skills-nix/flake-parts";
+    systems.follows = "agent-skills-nix/systems";
+    devshell.follows = "agent-skills-nix/devshell";
+    treefmt-nix.follows = "agent-skills-nix/treefmt-nix";
 
     # ---- CATEGORY 2: first-party repos that ship their own flake (aggregated) ----
-    # `agent-skill-flake.follows` keeps these on the same agent-skill-flake rev as
-    # skillspkgs itself. Without it, consumers (e.g. nur-packages) see multiple
-    # agent-skill-flake nodes in their lock, and the home-manager activation module
+    # `agent-skill-flake.follows` keeps these on the same agent-skills-nix rev as
+    # agent-skills-nixpkgs itself. Without it, consumers (e.g. nur-packages) see multiple
+    # agent-skills-nix nodes in their lock, and the home-manager activation module
     # (loaded from one rev) and the skill derivations (built under another) can
     # drift on their `passthru` contract — e.g. `flakeSkillName missing` at
     # `darwin-rebuild switch` time.
     # Each source repo below follows the shared infra inputs (systems /
     # flake-parts / treefmt-nix / devshell) onto this flake's copies — which in
-    # turn follow agent-skill-flake's — so the lock keeps one node per infra
+    # turn follow agent-skills-nix's — so the lock keeps one node per infra
     # flake instead of one per source. The aggregated graph is otherwise
     # dominated by duplicate nix-systems / flake-parts / devshell / treefmt-nix
     # subtrees.
     coding-agent-skills = {
       url = "github:nhooey/coding-agent-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     data-skills = {
       url = "github:nhooey/data-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     document-skills = {
       url = "github:nhooey/document-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     git-skills = {
       url = "github:nhooey/git-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     macos-skills = {
       url = "github:nhooey/macos-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     nix-gstack = {
       url = "github:nhooey/nix-gstack";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     nix-microsoft-skills = {
       url = "github:nhooey/nix-microsoft-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     nix-skills = {
       url = "github:nhooey/nix-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     python-skills = {
       url = "github:nhooey/python-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     rust-skills = {
       url = "github:nhooey/rust-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     shell-skills = {
       url = "github:nhooey/shell-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     skill-authoring-skills = {
       url = "github:nhooey/skill-authoring-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     software-design-skills = {
       url = "github:nhooey/software-design-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     typescript-skills = {
       url = "github:nhooey/typescript-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     writing-skills = {
       url = "github:nhooey/writing-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     xtdb-skills = {
       url = "github:nhooey/xtdb-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
-      # xtdb-skills' citation checks come from skill-authoring-skills; its
-      # infrastructure follows this flake's too, so the lock keeps one copy.
-      inputs.skill-authoring-skills.inputs.systems.follows = "systems";
-      inputs.skill-authoring-skills.inputs.flake-parts.follows = "flake-parts";
-      inputs.skill-authoring-skills.inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.skill-authoring-skills.inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+        # xtdb-skills' citation checks come from skill-authoring-skills; its
+        # infrastructure follows this flake's too, so the lock keeps one copy.
+        skill-authoring-skills.inputs = {
+          systems.follows = "systems";
+          flake-parts.follows = "flake-parts";
+          treefmt-nix.follows = "treefmt-nix";
+          agent-skill-flake.follows = "agent-skills-nix";
+        };
+      };
     };
 
     # ---- CATEGORY 1: vendored third-party sources, no upstream flake (built inline) ----
@@ -271,7 +305,7 @@
       self,
       nixpkgs,
       flake-parts,
-      agent-skill-flake,
+      agent-skills-nix,
       anthropics-skills-src,
       humanizer-src,
       superpowers-src,
@@ -290,7 +324,7 @@
         "flake-parts"
         "systems"
         "devshell"
-        "agent-skill-flake"
+        "agent-skills-nix"
         "treefmt-nix"
         "agent-stuff-src"
         "anthropics-skills-src"
@@ -314,7 +348,7 @@
       # `path:` inputs — see the header comment); each subdir's sibling
       # flake.{nix,lock} is for standalone `?dir=sources/<cat>` consumption only.
       vendored = import ./pkgs {
-        inherit nixpkgs agent-skill-flake;
+        inherit nixpkgs agent-skills-nix;
         # Locked sources keyed by pkgs/<name> dir; each module slices its own
         # subpath (e.g. skill-creator reads `skills/skill-creator`).
         srcs = import ./pkgs/srcs.nix inputs;
@@ -325,7 +359,7 @@
       combos = import ./sources/combinations {
         inherit
           nixpkgs
-          agent-skill-flake
+          agent-skills-nix
           forSystems
           ;
         vendoredSources = vendored.sources;
@@ -349,13 +383,13 @@
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
-      # The devshell-skills module bundles agent-skill-flake's OWN devshell
+      # The devshell-skills module bundles agent-skills-nix's OWN devshell
       # flakeModule, so we do NOT import `inputs.devshell.flakeModule` here too
       # (that would double-import the devshell module). The `devshell` input
-      # itself stays declared above (following agent-skill-flake's copy)
+      # itself stays declared above (following agent-skills-nix's copy)
       # as an `infrastructureInputs` member.
       imports = [
-        inputs.agent-skill-flake.flakeModules.devshellSkills
+        inputs.agent-skills-nix.flakeModules.devshellSkills
         inputs.treefmt-nix.flakeModule
         # One `combination-<name>` check per combination: building its env
         # proves every skill it names resolves and no two collide.
@@ -373,14 +407,14 @@
       # Dev-shell options consumed by the devshellSkills module above: name the
       # shell, generate the stock motd, reconcile skills-devshell/ at project
       # scope, and prepend the standard ci/dev/maintenance command trio.
-      agent-skill-flake.devshellSkills.name = "skillspkgs";
+      agent-skills-nix.devshellSkills.name = "agent-skills-nixpkgs";
 
       flake = {
         homeManagerModules.default = import ./lib/home-manager-module.nix;
 
         templates.default = {
           path = ./templates/skills-repo;
-          description = "A first-party Claude Code skills repo using agent-skill-flake.lib.mkAllSkillsFlake";
+          description = "A first-party Claude Code skills repo using agent-skills-nix.lib.mkAllSkillsFlake";
         };
 
         # Category 3 — kept OUT of `packages.<sys>`. Each combination is a
@@ -410,27 +444,29 @@
           legacyPackages = aggregated.aggregatedFor "legacyPackages" system;
 
           # The motd, the install-skills startup, and the standard + skills
-          # command lists all come from agent-skill-flake.flakeModules.
+          # command lists all come from agent-skills-nix.flakeModules.
           # devshellSkills (imported above). We only set the name and add this
           # repo's own packages; the module's command lists merge with ours.
-          devshells.default.packages = [
-            pkgs.jq
-            pkgs.python3
-          ];
-          devshells.default.commands = [
-            {
-              category = "maintenance";
-              package = skillspkgs-tool;
-              help = "Bump skill inputs and keep the sources/aggregated lock in step (skillspkgs --help)";
-            }
-          ];
+          devshells.default = {
+            packages = [
+              pkgs.jq
+              pkgs.python3
+            ];
+            commands = [
+              {
+                category = "maintenance";
+                package = skillspkgs-tool;
+                help = "Bump skill inputs and keep the sources/aggregated lock in step (skillspkgs --help)";
+              }
+            ];
+          };
 
           # `sources/aggregated/flake.{nix,lock}` is a second copy of the
           # category-2 inputs (see its header), and bumping the root's lock
           # leaves its lock behind. A stale rev there can stop evaluating under
-          # the agent-skill-flake it pins while the root still works. Fail if it
+          # the agent-skills-nix it pins while the root still works. Fail if it
           # declares a different repo set or locks any of them (or
-          # agent-skill-flake) at a different rev than the root; its own
+          # agent-skills-nix) at a different rev than the root; its own
           # `nix flake check` then evaluates it as a skills source.
           checks.aggregated-subflake-in-sync =
             let
@@ -449,13 +485,13 @@
                 builtins.removeAttrs subLock.nodes.root.inputs [
                   "nixpkgs"
                   "systems"
-                  "agent-skill-flake"
+                  "agent-skills-nix"
                 ]
               );
               missing = lib.subtractLists subRepos rootRepos;
               extra = lib.subtractLists rootRepos subRepos;
               drifted = builtins.filter (n: revOf rootLock n != revOf subLock n) (
-                [ "agent-skill-flake" ] ++ lib.intersectLists rootRepos subRepos
+                [ "agent-skills-nix" ] ++ lib.intersectLists rootRepos subRepos
               );
               problems =
                 map (n: "missing from sources/aggregated: ${n}") missing
@@ -486,7 +522,7 @@
           # build the reconcile app over every skill they expose.
           checks.aggregated-as-skills-source =
             let
-              devshell = agent-skill-flake.lib.mkDevshellSkillsFlake {
+              devshell = agent-skills-nix.lib.mkDevshellSkillsFlake {
                 inherit nixpkgs;
                 systems = [ system ];
                 name = "aggregated-check";

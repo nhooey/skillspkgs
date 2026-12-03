@@ -1,5 +1,5 @@
 # CATEGORY 3 — cross-cutting combinations: curated unions of skills already
-# provided by categories 1 and 2, built via agent-skill-flake.lib.mkCombination and
+# provided by categories 1 and 2, built via agent-skills-nix.lib.mkCombination and
 # exposed under a `combinations.<name>` output (kept OUT of packages.<sys>).
 #
 # This default.nix auto-discovers and folds the sibling per-combination files
@@ -19,7 +19,7 @@
 # `git-skills` are passed on from it by name.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   forSystems,
   systems,
   skillSources,
@@ -31,7 +31,7 @@ let
   itemArgs = {
     inherit
       nixpkgs
-      agent-skill-flake
+      agent-skills-nix
       forSystems
       systems
       skillSources
