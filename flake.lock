@@ -739,6 +739,7 @@
         "nixpkgs": "nixpkgs",
         "opinionated-claude-skills-src": "opinionated-claude-skills-src",
         "python-skills": "python-skills",
+        "rust-skills": "rust-skills",
         "shell-skills": "shell-skills",
         "skill-authoring-skills": "skill-authoring-skills_2",
         "software-design-skills": "software-design-skills",
@@ -756,6 +757,38 @@
         "writing-skills": "writing-skills",
         "xtdb-skills": "xtdb-skills",
         "younes-io-agent-skills-src": "younes-io-agent-skills-src"
+      }
+    },
+    "rust-skills": {
+      "inputs": {
+        "agent-skill-flake": [
+          "agent-skill-flake"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796279952,
+        "narHash": "sha256-6mtLXhS5Q320PSVrPGfceOWvsROsF5bs4aecl2mIvUA=",
+        "owner": "nhooey",
+        "repo": "rust-skills",
+        "rev": "d61a2341e11533130a4786261289673b62191528",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "rust-skills",
+        "type": "github"
       }
     },
     "shell-skills": {

@@ -57,6 +57,12 @@
       inputs.systems.follows = "systems";
       inputs.agent-skill-flake.follows = "agent-skill-flake";
     };
+    rust-skills = {
+      url = "github:nhooey/rust-skills";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
+      inputs.agent-skill-flake.follows = "agent-skill-flake";
+    };
     shell-skills = {
       url = "github:nhooey/shell-skills";
       inputs.nixpkgs.follows = "nixpkgs";
