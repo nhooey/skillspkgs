@@ -57,7 +57,6 @@ let
   base = mk "base" [
     (pick "coding-agent-skills" [
       "coding-agent-headless-in-checkout"
-      "coding-agent-plans-as-graph"
       "coding-agent-questions-as-first-class-prompts"
       "coding-agent-readable-tool-calls"
       "coding-agent-route-feedback-to-skills-over-memory"
@@ -67,8 +66,7 @@ let
       "coding-agent-use-existing-libraries-and-tools"
     ])
     (pick "document-skills" [
-      "markdown-hygiene-escape-reserved-characters"
-      "markdown-hygiene-lists-headings-tables"
+      "markdown-hygiene-syntax"
       "markdown-hygiene-terminal-rendering"
     ])
     (pick "git-skills" [
@@ -110,15 +108,18 @@ let
       "shell-hygiene-target-processes-by-pid"
     ])
     (pick "software-design-skills" [
+      "code-hygiene-line-breaks-for-reading"
       "design-hygiene-names-from-precedent"
       "design-hygiene-refactoring-and-prefactoring"
+      "software-design-declarative-plan-graph"
     ])
     (pick "writing-skills" [
-      "writing-hygiene-headings-as-outline"
-      "writing-hygiene-line-breaks-for-reading"
-      "writing-hygiene-prose-to-lists"
+      "writing-hygiene-concrete-context"
+      "writing-hygiene-declarative-statements"
+      "writing-hygiene-hierarchy-and-grouping"
+      "writing-hygiene-information-shape"
+      "writing-hygiene-progressive-disclosure"
       "writing-hygiene-refer-by-canonical-label"
-      "writing-hygiene-tables-for-comparison"
     ])
   ];
 
