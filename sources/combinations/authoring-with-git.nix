@@ -9,7 +9,7 @@
 # `authoring.nix` unchanged. `name` is the distinct reconcile-ownership appName.
 itemArgs@{
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   systems,
   git-skills,
   ...
@@ -18,9 +18,9 @@ let
   authoring =
     (import ./authoring.nix (itemArgs // { nixSkillNames = [ "nix-flakes" ]; })).combinations.authoring;
 
-  authoringWithGit = agent-skill-flake.lib.mkCombination {
+  authoringWithGit = agent-skills-nix.lib.mkCombination {
     inherit nixpkgs systems;
-    name = "skillspkgs-authoring-with-git";
+    name = "agent-skills-nixpkgs-authoring-with-git";
     envName = "agent-skills-authoring-with-git";
     packagePrefix = "agent-skill-";
     sources = [

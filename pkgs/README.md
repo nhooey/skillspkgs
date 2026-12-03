@@ -2,11 +2,11 @@
 
 Curated per-skill flake wrappers around third-party Agent Skills hosted in upstream repositories.
 
-Each wrapper folder is a **standalone Nix flake** that pins one upstream repo and delegates all the build/install/uninstall logic to [`nhooey/agent-skill-flake`](https://github.com/nhooey/agent-skill-flake) via `lib.mkSkillFlake` (or `lib.mkAllSkillsFlake` for [multi-skill upstreams](#multi-skill-upstreams)). Each wrapper can be consumed on its own as `?dir=pkgs/<name>`; the root flake also folds every wrapper into its package set through [`default.nix`](./default.nix).
+Each wrapper folder is a **standalone Nix flake** that pins one upstream repo and delegates all the build/install/uninstall logic to [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix) via `lib.mkSkillFlake` (or `lib.mkAllSkillsFlake` for [multi-skill upstreams](#multi-skill-upstreams)). Each wrapper can be consumed on its own as `?dir=pkgs/<name>`; the root flake also folds every wrapper into its package set through [`default.nix`](./default.nix).
 
 ## What this collection is for
 
-Upstream skill projects whose authors don't ship a Nix flake themselves and won't accept a Nix-related PR. The wrapper here is the smallest possible flake that pins the upstream through its `flake.lock` and lets `agent-skill-flake` produce the install / uninstall / preview / reap apps.
+Upstream skill projects whose authors don't ship a Nix flake themselves and won't accept a Nix-related PR. The wrapper here is the smallest possible flake that pins the upstream through its `flake.lock` and lets `agent-skills-nix` produce the install / uninstall / preview / reap apps.
 
 ## What this collection is **not** for
 
@@ -39,11 +39,11 @@ Every wrapper has a `default.nix`, the module the root flake and `flake.nix` bot
 ```nix
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
 }:
 import ../mk-simple-vendored.nix {
-  inherit nixpkgs agent-skill-flake src;
+  inherit nixpkgs agent-skills-nix src;
   skillName = "<skill-name>"; # must match upstream SKILL.md frontmatter `name:`
   owner = "<upstream-owner>"; # lowercased; becomes the package-key namespace
 }
@@ -57,8 +57,8 @@ import ../mk-simple-vendored.nix {
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     <skill>-src = {
@@ -70,14 +70,14 @@ import ../mk-simple-vendored.nix {
   outputs =
     {
       nixpkgs,
-      agent-skill-flake,
+      agent-skills-nix,
       <skill>-src,
       ...
     }:
     {
       inherit
         (import ./default.nix {
-          inherit nixpkgs agent-skill-flake;
+          inherit nixpkgs agent-skills-nix;
           src = <skill>-src;
         })
         packages
@@ -96,7 +96,7 @@ A single-skill wrapper can pass [`mk-simple-vendored.nix`](./mk-simple-vendored.
 
 ## Multi-skill upstreams
 
-Some upstreams ship many skills in one repo (`daymade`, `superpowers`, `trailofbits`, `caveman`, `opinionated-software-engineering`). These don't use the single-skill template above. Each gets a bespoke `pkgs/<name>/default.nix` that calls `agent-skill-flake.lib.mkAllSkillsFlake`, plus a thin `flake.nix` that re-exports its `packages` for the standalone `?dir=pkgs/<name>` face. `pkgs/superpowers/` and `pkgs/daymade/` are worked examples. The recipe:
+Some upstreams ship many skills in one repo (`daymade`, `superpowers`, `trailofbits`, `caveman`, `opinionated-software-engineering`). These don't use the single-skill template above. Each gets a bespoke `pkgs/<name>/default.nix` that calls `agent-skills-nix.lib.mkAllSkillsFlake`, plus a thin `flake.nix` that re-exports its `packages` for the standalone `?dir=pkgs/<name>` face. `pkgs/superpowers/` and `pkgs/daymade/` are worked examples. The recipe:
 
 - **Point `mkAllSkillsFlake` at the tree root and let it recurse.** `discoverSkills` descends through grouping directories and treats any directory holding a `SKILL.md` as a leaf, so a single call finds every skill — no per-suite loop. Root it at whichever directory contains the skills: `${src}/skills` for a flat `skills/<skill>/` layout, or `${src}/plugins` for a plugin-marketplace layout like `trailofbits/skills` (`plugins/<plugin>/skills/<skill>/`). When a repo ships several parallel copies of its skills, root at the most complete tree.
 - **Set `source.owner` to the lowercased GitHub username.** It becomes the package-key namespace (`agent-skill-<owner>-<skill>`), so two upstreams' same-named skills don't collide. The namespace validator rejects anything outside `^[a-z0-9][a-z0-9-]*$`, so `JuliusBrussee` is passed as `juliusbrussee`.

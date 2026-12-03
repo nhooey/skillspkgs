@@ -67,7 +67,7 @@ usage_sync_aggregated() {
 Usage: skillspkgs sync-aggregated
 
 Pin every input sources/aggregated/flake.lock shares with the root lock,
-agent-skill-flake included, to the root lock's rev, which is what
+agent-skills-nix included, to the root lock's rev, which is what
 checks.<system>.aggregated-subflake-in-sync asks for.
 
 Options:

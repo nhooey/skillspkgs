@@ -18,10 +18,10 @@
 # Without them a skill sends its reader to a file the install does not hold, so
 # the `extraFiles` globs below ship every loose file the collection carries —
 # the set mk-all-skills-flake.nix documents for exactly this source. The pinned
-# agent-skill-flake rev already takes the argument, so no bump goes with it.
+# agent-skills-nix rev already takes the argument, so no bump goes with it.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
 }:
 let
@@ -33,7 +33,7 @@ let
     recursiveUpdate
     ;
 
-  base = agent-skill-flake.lib.mkAllSkillsFlake {
+  base = agent-skills-nix.lib.mkAllSkillsFlake {
     inherit nixpkgs;
     source = {
       owner = "obra";
@@ -61,7 +61,7 @@ let
   # drvs by that stable identity, independent of the owner-namespaced keys.
   mkEnv =
     system: packName: skillNames:
-    agent-skill-flake.lib.mkSkillsEnv {
+    agent-skills-nix.lib.mkSkillsEnv {
       pkgs = nixpkgs.legacyPackages.${system};
       name = packName;
       skills = builtins.map (n: base.bySkillName.${system}.${n}) skillNames;

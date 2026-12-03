@@ -10,7 +10,7 @@
 # fold consumes this and ./flake.nix for the standalone `?dir=pkgs/pstack` face.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
 }:
 let
@@ -21,7 +21,7 @@ let
     import ../mk-simple-vendored.nix {
       inherit
         nixpkgs
-        agent-skill-flake
+        agent-skills-nix
         src
         skillName
         ;

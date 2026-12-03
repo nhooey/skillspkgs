@@ -15,7 +15,7 @@ setup() {
 # as github:nhooey/<input>/<rev>, plus a `systems` input that follows
 # another.
 write_lock() {
-  local dir=$1 input rev nodes="" roots='"systems": ["agent-skill-flake", "systems"]'
+  local dir=$1 input rev nodes="" roots='"systems": ["agent-skills-nix", "systems"]'
   shift
   mkdir -p "$dir"
   for pair in "$@"; do
@@ -190,13 +190,13 @@ pkgs/humanizer" ]
 }
 
 @test "sync_overrides names each drifted input with the root's reference" {
-  write_lock "$BATS_TEST_TMPDIR/root" "agent-skill-flake a000000" "git-skills b000000" \
+  write_lock "$BATS_TEST_TMPDIR/root" "agent-skills-nix a000000" "git-skills b000000" \
     "nix-skills c000000" "nixpkgs d000000"
-  write_lock "$BATS_TEST_TMPDIR/sub" "agent-skill-flake a111111" "git-skills b000000" \
+  write_lock "$BATS_TEST_TMPDIR/sub" "agent-skills-nix a111111" "git-skills b000000" \
     "nix-skills c111111" "nixpkgs d111111" "gone-skills e000000"
   run --separate-stderr sync_overrides "$BATS_TEST_TMPDIR/root" "$BATS_TEST_TMPDIR/sub"
   [ "$status" -eq 0 ]
-  [ "$output" = "agent-skill-flake github:nhooey/agent-skill-flake/a000000
+  [ "$output" = "agent-skills-nix github:nhooey/agent-skills-nix/a000000
 nix-skills github:nhooey/nix-skills/c000000" ]
   [[ "$stderr" == "gone-skills: "* ]]
 }

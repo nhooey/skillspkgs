@@ -10,7 +10,7 @@
 # from it, and a splicing combination may narrow it.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   systems,
   nix-skills,
   vendoredSources,
@@ -20,9 +20,9 @@
   ...
 }:
 let
-  authoring = agent-skill-flake.lib.mkCombination {
+  authoring = agent-skills-nix.lib.mkCombination {
     inherit nixpkgs systems;
-    name = "skillspkgs-authoring";
+    name = "agent-skills-nixpkgs-authoring";
     envName = "agent-skills-authoring";
     packagePrefix = "agent-skill-";
     sources = [

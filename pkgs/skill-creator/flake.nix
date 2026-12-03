@@ -3,8 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     anthropics-skills-src = {
@@ -16,14 +16,14 @@
   outputs =
     {
       nixpkgs,
-      agent-skill-flake,
+      agent-skills-nix,
       anthropics-skills-src,
       ...
     }:
     {
       inherit
         (import ./default.nix {
-          inherit nixpkgs agent-skill-flake;
+          inherit nixpkgs agent-skills-nix;
           src = anthropics-skills-src;
         })
         packages

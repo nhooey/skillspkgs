@@ -4,11 +4,11 @@
 # single-skill contract is shared via ../mk-simple-vendored.nix.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
 }:
 import ../mk-simple-vendored.nix {
-  inherit nixpkgs agent-skill-flake src;
+  inherit nixpkgs agent-skills-nix src;
   skillName = "malli";
   owner = "stoating";
   srcSubpath = "skills/malli";

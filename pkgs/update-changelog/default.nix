@@ -4,11 +4,11 @@
 # the standalone `?dir=pkgs/update-changelog` face.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
 }:
 import ../mk-simple-vendored.nix {
-  inherit nixpkgs agent-skill-flake src;
+  inherit nixpkgs agent-skills-nix src;
   skillName = "update-changelog";
   owner = "mitsuhiko";
   srcSubpath = "skills/update-changelog";

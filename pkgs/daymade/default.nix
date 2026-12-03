@@ -29,7 +29,7 @@
 # rule otherwise.
 {
   nixpkgs,
-  agent-skill-flake,
+  agent-skills-nix,
   src,
 }:
 let
@@ -60,7 +60,7 @@ let
 
   buildGroup =
     dir:
-    agent-skill-flake.lib.mkAllSkillsFlake {
+    agent-skills-nix.lib.mkAllSkillsFlake {
       inherit nixpkgs renameFn;
       source = {
         owner = "daymade";
@@ -99,7 +99,7 @@ let
   # lowercased installed name (a no-op while upstream dirs are all lowercase).
   mkEnv =
     system: packName: skillNames:
-    agent-skill-flake.lib.mkSkillsEnv {
+    agent-skills-nix.lib.mkSkillsEnv {
       pkgs = nixpkgs.legacyPackages.${system};
       name = packName;
       skills = map (n: (mergedByName system).${toLower n}) skillNames;

@@ -1,5 +1,5 @@
 {
-  description = "skillspkgs combinations category — curated cross-cutting unions of skills from categories 1 and 2.";
+  description = "agent-skills-nixpkgs combinations category — curated cross-cutting unions of skills from categories 1 and 2.";
 
   # Standalone `?dir=sources/combinations` face. The root flake never reads this
   # — it plain-`import`s ./default.nix, passing the in-memory `vendored.sources`
@@ -12,74 +12,100 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems.url = "github:nix-systems/default";
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     coding-agent-skills = {
       url = "github:nhooey/coding-agent-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     document-skills = {
       url = "github:nhooey/document-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     git-skills = {
       url = "github:nhooey/git-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     nix-skills = {
       url = "github:nhooey/nix-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     python-skills = {
       url = "github:nhooey/python-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     shell-skills = {
       url = "github:nhooey/shell-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     skill-authoring-skills = {
       url = "github:nhooey/skill-authoring-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     software-design-skills = {
       url = "github:nhooey/software-design-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     typescript-skills = {
       url = "github:nhooey/typescript-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     writing-skills = {
       url = "github:nhooey/writing-skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     humanizer = {
-      url = "github:nhooey/skillspkgs?dir=pkgs/humanizer";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     skill-creator = {
-      url = "github:nhooey/skillspkgs?dir=pkgs/skill-creator";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/skill-creator";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     superpowers = {
-      url = "github:nhooey/skillspkgs?dir=pkgs/superpowers";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/superpowers";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
     # Single-skill vendored sources, built here through their pkgs/<name>
     # module (a plain `import` of a file in this repo, not a `path:` input).
@@ -97,7 +123,7 @@
     {
       nixpkgs,
       systems,
-      agent-skill-flake,
+      agent-skills-nix,
       humanizer,
       skill-creator,
       superpowers,
@@ -108,12 +134,12 @@
       vendored =
         name: src:
         (import ../../pkgs/${name} {
-          inherit nixpkgs agent-skill-flake src;
+          inherit nixpkgs agent-skills-nix src;
         }).source;
       combos = import ./default.nix {
         inherit
           nixpkgs
-          agent-skill-flake
+          agent-skills-nix
           forSystems
           ;
         skillSources = {
