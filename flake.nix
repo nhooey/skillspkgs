@@ -573,6 +573,23 @@
                 touch $out
               '';
 
+          # Validate the declarative plan tree under agents/plans/.
+          checks.plans =
+            pkgs.runCommand "agent-skills-nixpkgs-plans-check"
+              {
+                src = nixpkgs.lib.fileset.toSource {
+                  root = ./.;
+                  fileset = ./agents/plans;
+                };
+                nativeBuildInputs = [
+                  inputs.software-design-skills.packages.${system}.plans
+                ];
+              }
+              ''
+                plans check --plans "$src/agents/plans"
+                touch "$out"
+              '';
+
           treefmt = {
             projectRootFile = "flake.nix";
             programs = {
