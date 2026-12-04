@@ -367,14 +367,15 @@
         ],
         "treefmt-nix": [
           "treefmt-nix"
-        ]
+        ],
+        "unicode-cldr": "unicode-cldr"
       },
       "locked": {
-        "lastModified": 1796315307,
-        "narHash": "sha256-EDSOCXTXq1/F2LlcgiECGnqAPqY6+UCnfyh6kdc0ccg=",
+        "lastModified": 1796388787,
+        "narHash": "sha256-Di1mIcBCr3VCPiLxR6dM+y4CVKPCrX/ljudJSjY+yto=",
         "owner": "nhooey",
         "repo": "document-skills",
-        "rev": "9e1adefba7dcd9d18914a67ac93c5e5362889e2b",
+        "rev": "d5116677398307a474d3d49bdc378de75d7e044e",
         "type": "github"
       },
       "original": {
@@ -1120,6 +1121,23 @@
       "original": {
         "owner": "nhooey",
         "repo": "typescript-skills",
+        "type": "github"
+      }
+    },
+    "unicode-cldr": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792609603,
+        "narHash": "sha256-dCB1uEV77Zxv1Jk4obMnTsdY84mBC4hFvXRuMjghTbw=",
+        "owner": "unicode-org",
+        "repo": "cldr",
+        "rev": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
+        "type": "github"
+      },
+      "original": {
+        "owner": "unicode-org",
+        "ref": "release-49",
+        "repo": "cldr",
         "type": "github"
       }
     },

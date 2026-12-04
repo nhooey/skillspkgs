@@ -580,6 +580,10 @@
               shfmt.enable = true;
               yamlfmt.enable = true;
             };
+            settings.formatter.markdown-sentence-per-line = {
+              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
+              includes = [ "*.md" ];
+            };
           };
         };
     };
