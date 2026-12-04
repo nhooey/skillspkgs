@@ -4,9 +4,9 @@ A first-party Claude Code skills repo built with [`nhooey/agent-skills-nix`](htt
 
 ## Quick start
 
-1. Drop your skills into `./skills/`. Each one is a folder containing a
-   `SKILL.md` with YAML frontmatter (`name`, `description`). Optional:
-   `references/` for long-form docs, `scripts/` for executable helpers.
+1. Drop your skills into `./skills/`.
+   Each one is a folder containing a `SKILL.md` with YAML frontmatter (`name`, `description`).
+   Optional: `references/` for long-form docs, `scripts/` for executable helpers.
 2. Lock the flake:
    ```
    nix flake lock
