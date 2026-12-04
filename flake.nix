@@ -368,15 +368,12 @@
         skillSources = {
           inherit (inputs)
             coding-agent-skills
-            document-skills
             git-skills
             nix-skills
             python-skills
-            shell-skills
             skill-authoring-skills
             software-design-skills
             typescript-skills
-            writing-skills
             ;
         };
       };
